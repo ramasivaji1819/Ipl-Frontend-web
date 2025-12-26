@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPL Live - Indian Premier League</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="brand-icon">🏏</span>
+                <span class="brand-text">IPL <span class="brand-accent">LIVE</span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link active">Live Scores</a></li>
+                <li><a href="matches.html" class="nav-link">Matches</a></li>
+                <li><a href="points-table.html" class="nav-link">Points Table</a></li>
+                <li><a href="grounds.html" class="nav-link">Grounds</a></li>
+                <li><a href="tickets.html" class="nav-link">Tickets</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle">
+                <span class="theme-icon">🌙</span>
+            </button>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="title-line">LIVE</span>
+                    <span class="title-line title-accent">MATCHES</span>
+                </h1>
+                <p class="hero-subtitle">Experience the thrill of IPL in real-time</p>
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="liveMatchCount">0</div>
+                        <div class="stat-label">Live Now</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="todayMatchCount">0</div>
+                        <div class="stat-label">Today</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="upcomingMatchCount">0</div>
+                        <div class="stat-label">Upcoming</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Matches Section -->
+    <section class="live-matches">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="pulse-dot"></span>
+                    LIVE MATCHES
+                </h2>
+                <button class="refresh-btn" id="refreshBtn">
+                    <span class="refresh-icon">↻</span>
+                    Refresh
+                </button>
+            </div>
+            
+            <div id="liveMatchesContainer" class="matches-grid">
+                <!-- Live matches will be populated here -->
+            </div>
+
+            <div id="noLiveMatches" class="no-matches" style="display: none;">
+                <div class="no-matches-icon">🏏</div>
+                <h3>No Live Matches</h3>
+                <p>Check back soon for live IPL action!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Matches Section -->
+    <section class="recent-matches">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">RECENT RESULTS</h2>
+                <a href="matches.html" class="view-all-link">View All →</a>
+            </div>
+            
+            <div id="recentMatchesContainer" class="matches-list">
+                <!-- Recent matches will be populated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Upcoming Matches Section -->
+    <section class="upcoming-matches">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">UPCOMING FIXTURES</h2>
+                <a href="matches.html" class="view-all-link">View All →</a>
+            </div>
+            
+            <div id="upcomingMatchesContainer" class="matches-list">
+                <!-- Upcoming matches will be populated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="brand-icon">🏏</span>
+                    <span class="brand-text">IPL <span class="brand-accent">LIVE</span></span>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">Live Scores</a>
+                    <a href="matches.html">Matches</a>
+                    <a href="points-table.html">Points Table</a>
+                    <a href="grounds.html">Grounds</a>
+                    <a href="tickets.html">Tickets</a>
+                </div>
+                <div class="footer-info">
+                    <p>&copy; 2025 IPL Live. Educational Project.</p>
+                    <p>Data provided by Cricket API</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <div class="spinner-ball"></div>
+            <div class="spinner-text">Loading...</div>
+        </div>
+    </div>
+
+    <!-- Error Toast -->
+    <div id="errorToast" class="toast">
+        <span class="toast-icon">⚠️</span>
+        <span class="toast-message"></span>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/liveScore.js"></script>
+</body>
+</html>

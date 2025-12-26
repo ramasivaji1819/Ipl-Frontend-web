@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tickets - IPL Live</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="brand-icon">🏏</span>
+                <span class="brand-text">IPL <span class="brand-accent">LIVE</span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Live Scores</a></li>
+                <li><a href="matches.html" class="nav-link">Matches</a></li>
+                <li><a href="points-table.html" class="nav-link">Points Table</a></li>
+                <li><a href="grounds.html" class="nav-link">Grounds</a></li>
+                <li><a href="tickets.html" class="nav-link active">Tickets</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle">
+                <span class="theme-icon">🌙</span>
+            </button>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">GET YOUR TICKETS</h1>
+            <p class="page-subtitle">Don't miss the action - book your seats now!</p>
+        </div>
+    </section>
+
+    <!-- Ticket Partners -->
+    <section class="partners-section">
+        <div class="container">
+            <h2 class="section-title">OFFICIAL TICKETING PARTNERS</h2>
+            <div class="partners-grid">
+                <div class="partner-card">
+                    <div class="partner-icon">🎟️</div>
+                    <h3>BookMyShow</h3>
+                    <p>Official ticketing partner</p>
+                    <a href="https://in.bookmyshow.com/sports" target="_blank" class="partner-link">Visit Site →</a>
+                </div>
+                <div class="partner-card">
+                    <div class="partner-icon">🎫</div>
+                    <h3>Paytm Insider</h3>
+                    <p>Exclusive deals & offers</p>
+                    <a href="https://insider.in/" target="_blank" class="partner-link">Visit Site →</a>
+                </div>
+                <div class="partner-card">
+                    <div class="partner-icon">🏏</div>
+                    <h3>IPL Official</h3>
+                    <p>Direct from IPL</p>
+                    <a href="https://www.iplt20.com/" target="_blank" class="partner-link">Visit Site →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tickets Availability -->
+    <section class="tickets-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">UPCOMING MATCHES</h2>
+                <div class="status-legend">
+                    <span class="status-indicator available">Available</span>
+                    <span class="status-indicator limited">Limited</span>
+                    <span class="status-indicator sold-out">Sold Out</span>
+                </div>
+            </div>
+            
+            <div id="ticketsContainer" class="tickets-grid">
+                <!-- Tickets will be populated here -->
+            </div>
+
+            <div id="noTickets" class="no-matches" style="display: none;">
+                <div class="no-matches-icon">🎟️</div>
+                <h3>No Tickets Available</h3>
+                <p>Check back soon for upcoming match tickets!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Info -->
+    <section class="pricing-section">
+        <div class="container">
+            <h2 class="section-title">TICKET CATEGORIES</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <div class="pricing-icon">💺</div>
+                        <h3>General Stand</h3>
+                    </div>
+                    <div class="pricing-amount">₹500 - ₹1,500</div>
+                    <ul class="pricing-features">
+                        <li>✓ Standard seating</li>
+                        <li>✓ Great atmosphere</li>
+                        <li>✓ Budget-friendly</li>
+                    </ul>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="popular-badge">POPULAR</div>
+                    <div class="pricing-header">
+                        <div class="pricing-icon">🪑</div>
+                        <h3>Premium Stand</h3>
+                    </div>
+                    <div class="pricing-amount">₹2,000 - ₹5,000</div>
+                    <ul class="pricing-features">
+                        <li>✓ Better view</li>
+                        <li>✓ Comfortable seating</li>
+                        <li>✓ Food & beverage access</li>
+                    </ul>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <div class="pricing-icon">👑</div>
+                        <h3>VIP/Corporate Box</h3>
+                    </div>
+                    <div class="pricing-amount">₹10,000+</div>
+                    <ul class="pricing-features">
+                        <li>✓ Best view</li>
+                        <li>✓ Premium hospitality</li>
+                        <li>✓ Exclusive lounge access</li>
+                        <li>✓ Complimentary F&B</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title">FREQUENTLY ASKED QUESTIONS</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How do I book tickets?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Tickets can be booked through our official partners: BookMyShow, Paytm Insider, or the IPL official website. Simply select your match, choose your seats, and complete the payment.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Can I get a refund if the match is cancelled?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Yes, full refunds are provided for cancelled matches. The refund will be processed automatically to your original payment method within 7-10 business days.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What items can I bring to the stadium?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        You can bring small bags, water bottles (sealed), and personal items. Prohibited items include large bags, outside food, cameras with long lenses, and any sharp objects. Check with the specific stadium for detailed guidelines.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Are there any age restrictions?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Children under 2 years can enter free without a ticket but must sit on a parent's lap. All other attendees, regardless of age, require a valid ticket.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>When should I arrive at the stadium?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        We recommend arriving at least 90 minutes before the match starts to allow time for security checks, finding your seats, and enjoying the pre-match atmosphere.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="brand-icon">🏏</span>
+                    <span class="brand-text">IPL <span class="brand-accent">LIVE</span></span>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">Live Scores</a>
+                    <a href="matches.html">Matches</a>
+                    <a href="points-table.html">Points Table</a>
+                    <a href="grounds.html">Grounds</a>
+                    <a href="tickets.html">Tickets</a>
+                </div>
+                <div class="footer-info">
+                    <p>&copy; 2025 IPL Live. Educational Project.</p>
+                    <p>Data provided by Cricket API</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <div class="spinner-ball"></div>
+            <div class="spinner-text">Loading...</div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        // Sample ticket data
+        const ticketsData = [
+            {
+                id: 1,
+                team1: "Mumbai Indians",
+                team2: "Chennai Super Kings",
+                date: "2025-03-25",
+                time: "19:30",
+                venue: "Wankhede Stadium, Mumbai",
+                status: "available"
+            },
+            {
+                id: 2,
+                team1: "Royal Challengers Bangalore",
+                team2: "Kolkata Knight Riders",
+                date: "2025-03-26",
+                time: "19:30",
+                venue: "M. Chinnaswamy Stadium, Bengaluru",
+                status: "limited"
+            },
+            {
+                id: 3,
+                team1: "Delhi Capitals",
+                team2: "Punjab Kings",
+                date: "2025-03-27",
+                time: "15:30",
+                venue: "Arun Jaitley Stadium, Delhi",
+                status: "available"
+            },
+            {
+                id: 4,
+                team1: "Sunrisers Hyderabad",
+                team2: "Rajasthan Royals",
+                date: "2025-03-28",
+                time: "19:30",
+                venue: "Rajiv Gandhi International Stadium, Hyderabad",
+                status: "sold-out"
+            },
+            {
+                id: 5,
+                team1: "Gujarat Titans",
+                team2: "Lucknow Super Giants",
+                date: "2025-03-29",
+                time: "19:30",
+                venue: "Narendra Modi Stadium, Ahmedabad",
+                status: "available"
+            },
+            {
+                id: 6,
+                team1: "Mumbai Indians",
+                team2: "Royal Challengers Bangalore",
+                date: "2025-03-30",
+                time: "15:30",
+                venue: "Wankhede Stadium, Mumbai",
+                status: "limited"
+            }
+        ];
+
+        function getStatusClass(status) {
+            return status;
+        }
+
+        function getStatusText(status) {
+            const statusMap = {
+                'available': 'Available',
+                'limited': 'Limited Seats',
+                'sold-out': 'Sold Out'
+            };
+            return statusMap[status] || status;
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-IN', { 
+                day: 'numeric', 
+                month: 'short', 
+                year: 'numeric' 
+            });
+        }
+
+        function renderTickets() {
+            const container = document.getElementById('ticketsContainer');
+            const noTickets = document.getElementById('noTickets');
+
+            if (ticketsData.length === 0) {
+                container.style.display = 'none';
+                noTickets.style.display = 'flex';
+                return;
+            }
+
+            container.innerHTML = ticketsData.map(ticket => `
+                <div class="ticket-card ${ticket.status}">
+                    <div class="ticket-status ${getStatusClass(ticket.status)}">
+                        ${getStatusText(ticket.status)}
+                    </div>
+                    <div class="ticket-match">
+                        <div class="ticket-team">${ticket.team1}</div>
+                        <div class="ticket-vs">VS</div>
+                        <div class="ticket-team">${ticket.team2}</div>
+                    </div>
+                    <div class="ticket-details">
+                        <div class="ticket-detail">
+                            <span class="detail-icon">📅</span>
+                            <span>${formatDate(ticket.date)}</span>
+                        </div>
+                        <div class="ticket-detail">
+                            <span class="detail-icon">⏰</span>
+                            <span>${ticket.time} IST</span>
+                        </div>
+                        <div class="ticket-detail">
+                            <span class="detail-icon">📍</span>
+                            <span>${ticket.venue}</span>
+                        </div>
+                    </div>
+                    ${ticket.status !== 'sold-out' ? `
+                        <button class="book-ticket-btn" onclick="bookTicket(${ticket.id})">
+                            Book Now
+                        </button>
+                    ` : `
+                        <button class="book-ticket-btn" disabled>
+                            Sold Out
+                        </button>
+                    `}
+                </div>
+            `).join('');
+        }
+
+        function bookTicket(id) {
+            alert('Redirecting to official ticket partner...\n\nNote: This is a demo application. In production, this would redirect to BookMyShow, Paytm Insider, or IPL official website.');
+        }
+
+        // FAQ accordion
+        document.addEventListener('DOMContentLoaded', () => {
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                question.addEventListener('click', () => {
+                    item.classList.toggle('active');
+                    const icon = question.querySelector('.faq-icon');
+                    icon.textContent = item.classList.contains('active') ? '−' : '+';
+                });
+            });
+        });
+
+        // Mobile menu
+        document.getElementById('mobileMenuToggle').addEventListener('click', function() {
+            document.querySelector('.nav-menu').classList.toggle('active');
+        });
+
+        // Theme toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.querySelector('.theme-icon');
+        
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+        document.body.setAttribute('data-theme', currentTheme);
+        themeIcon.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
+
+        themeToggle.addEventListener('click', () => {
+            const newTheme = document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            document.body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            themeIcon.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+        });
+
+        // Initialize
+        renderTickets();
+    </script>
+</body>
+</html>

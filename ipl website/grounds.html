@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grounds - IPL Live</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="brand-icon">🏏</span>
+                <span class="brand-text">IPL <span class="brand-accent">LIVE</span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Live Scores</a></li>
+                <li><a href="matches.html" class="nav-link">Matches</a></li>
+                <li><a href="points-table.html" class="nav-link">Points Table</a></li>
+                <li><a href="grounds.html" class="nav-link active">Grounds</a></li>
+                <li><a href="tickets.html" class="nav-link">Tickets</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle">
+                <span class="theme-icon">🌙</span>
+            </button>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">IPL VENUES</h1>
+            <p class="page-subtitle">Iconic stadiums across India</p>
+        </div>
+    </section>
+
+    <!-- Grounds Grid -->
+    <section class="grounds-section">
+        <div class="container">
+            <div class="grounds-grid" id="groundsGrid">
+                <!-- Grounds will be populated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Stadium Modal -->
+    <div id="stadiumModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="modal-body">
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <div class="modal-info">
+                    <div class="modal-detail">
+                        <span class="detail-label">Location:</span>
+                        <span class="detail-value" id="modalCity"></span>
+                    </div>
+                    <div class="modal-detail">
+                        <span class="detail-label">Capacity:</span>
+                        <span class="detail-value" id="modalCapacity"></span>
+                    </div>
+                    <div class="modal-detail">
+                        <span class="detail-label">Home Team:</span>
+                        <span class="detail-value" id="modalHomeTeam"></span>
+                    </div>
+                    <div class="modal-detail">
+                        <span class="detail-label">Established:</span>
+                        <span class="detail-value" id="modalEstablished"></span>
+                    </div>
+                </div>
+                <div class="modal-map" id="modalMap">
+                    <!-- Map will be embedded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="brand-icon">🏏</span>
+                    <span class="brand-text">IPL <span class="brand-accent">LIVE</span></span>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">Live Scores</a>
+                    <a href="matches.html">Matches</a>
+                    <a href="points-table.html">Points Table</a>
+                    <a href="grounds.html">Grounds</a>
+                    <a href="tickets.html">Tickets</a>
+                </div>
+                <div class="footer-info">
+                    <p>&copy; 2025 IPL Live. Educational Project.</p>
+                    <p>Data provided by Cricket API</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script>
+        // Stadium data
+        const stadiums = [
+            {
+                name: "Wankhede Stadium",
+                city: "Mumbai, Maharashtra",
+                capacity: "33,108",
+                homeTeam: "Mumbai Indians",
+                established: "1974",
+                lat: 18.9388,
+                lng: 72.8258,
+                image: "🏟️"
+            },
+            {
+                name: "M. A. Chidambaram Stadium",
+                city: "Chennai, Tamil Nadu",
+                capacity: "50,000",
+                homeTeam: "Chennai Super Kings",
+                established: "1916",
+                lat: 13.0627,
+                lng: 80.2799,
+                image: "🏟️"
+            },
+            {
+                name: "Eden Gardens",
+                city: "Kolkata, West Bengal",
+                capacity: "68,000",
+                homeTeam: "Kolkata Knight Riders",
+                established: "1864",
+                lat: 22.5645,
+                lng: 88.3433,
+                image: "🏟️"
+            },
+            {
+                name: "M. Chinnaswamy Stadium",
+                city: "Bengaluru, Karnataka",
+                capacity: "40,000",
+                homeTeam: "Royal Challengers Bangalore",
+                established: "1969",
+                lat: 12.9789,
+                lng: 77.5996,
+                image: "🏟️"
+            },
+            {
+                name: "Rajiv Gandhi International Stadium",
+                city: "Hyderabad, Telangana",
+                capacity: "55,000",
+                homeTeam: "Sunrisers Hyderabad",
+                established: "2003",
+                lat: 17.4065,
+                lng: 78.5526,
+                image: "🏟️"
+            },
+            {
+                name: "Arun Jaitley Stadium",
+                city: "Delhi",
+                capacity: "41,820",
+                homeTeam: "Delhi Capitals",
+                established: "1883",
+                lat: 28.6377,
+                lng: 77.2426,
+                image: "🏟️"
+            },
+            {
+                name: "Sawai Mansingh Stadium",
+                city: "Jaipur, Rajasthan",
+                capacity: "30,000",
+                homeTeam: "Rajasthan Royals",
+                established: "1969",
+                lat: 26.8934,
+                lng: 75.8098,
+                image: "🏟️"
+            },
+            {
+                name: "Punjab Cricket Association Stadium",
+                city: "Mohali, Punjab",
+                capacity: "26,950",
+                homeTeam: "Punjab Kings",
+                established: "1993",
+                lat: 30.6901,
+                lng: 76.7371,
+                image: "🏟️"
+            },
+            {
+                name: "Narendra Modi Stadium",
+                city: "Ahmedabad, Gujarat",
+                capacity: "132,000",
+                homeTeam: "Gujarat Titans",
+                established: "1982",
+                lat: 23.0937,
+                lng: 72.5950,
+                image: "🏟️"
+            },
+            {
+                name: "BRSABV Ekana Cricket Stadium",
+                city: "Lucknow, Uttar Pradesh",
+                capacity: "50,000",
+                homeTeam: "Lucknow Super Giants",
+                established: "2017",
+                lat: 26.9139,
+                lng: 80.9450,
+                image: "🏟️"
+            }
+        ];
+
+        // Render grounds
+        function renderGrounds() {
+            const grid = document.getElementById('groundsGrid');
+            grid.innerHTML = stadiums.map(stadium => `
+                <div class="ground-card" data-stadium='${JSON.stringify(stadium)}'>
+                    <div class="ground-icon">${stadium.image}</div>
+                    <h3 class="ground-name">${stadium.name}</h3>
+                    <div class="ground-info">
+                        <div class="ground-detail">
+                            <span class="detail-icon">📍</span>
+                            <span>${stadium.city}</span>
+                        </div>
+                        <div class="ground-detail">
+                            <span class="detail-icon">👥</span>
+                            <span>${stadium.capacity}</span>
+                        </div>
+                        <div class="ground-detail">
+                            <span class="detail-icon">🏏</span>
+                            <span>${stadium.homeTeam}</span>
+                        </div>
+                    </div>
+                    <button class="view-details-btn">View Details</button>
+                </div>
+            `).join('');
+
+            // Add click listeners
+            document.querySelectorAll('.ground-card').forEach(card => {
+                card.querySelector('.view-details-btn').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const stadium = JSON.parse(card.dataset.stadium);
+                    openModal(stadium);
+                });
+            });
+        }
+
+        // Modal functionality
+        function openModal(stadium) {
+            const modal = document.getElementById('stadiumModal');
+            document.getElementById('modalTitle').textContent = stadium.name;
+            document.getElementById('modalCity').textContent = stadium.city;
+            document.getElementById('modalCapacity').textContent = stadium.capacity;
+            document.getElementById('modalHomeTeam').textContent = stadium.homeTeam;
+            document.getElementById('modalEstablished').textContent = stadium.established;
+            
+            // Embed Google Maps
+            const mapDiv = document.getElementById('modalMap');
+            mapDiv.innerHTML = `
+                <iframe 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    loading="lazy" 
+                    allowfullscreen
+                    src="https://www.google.com/maps/embed/v1/place?key=YOUR_API_KEY&q=${stadium.lat},${stadium.lng}&zoom=15">
+                </iframe>
+            `;
+            
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('stadiumModal').style.display = 'none';
+        }
+
+        document.getElementById('modalClose').addEventListener('click', closeModal);
+        document.getElementById('stadiumModal').addEventListener('click', (e) => {
+            if (e.target.id === 'stadiumModal') closeModal();
+        });
+
+        // Mobile menu
+        document.getElementById('mobileMenuToggle').addEventListener('click', function() {
+            document.querySelector('.nav-menu').classList.toggle('active');
+        });
+
+        // Theme toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.querySelector('.theme-icon');
+        
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+        document.body.setAttribute('data-theme', currentTheme);
+        themeIcon.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
+
+        themeToggle.addEventListener('click', () => {
+            const newTheme = document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            document.body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            themeIcon.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+        });
+
+        // Initialize
+        renderGrounds();
+    </script>
+</body>
+</html>

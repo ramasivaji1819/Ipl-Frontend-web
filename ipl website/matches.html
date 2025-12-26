@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matches - IPL Live</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="brand-icon">🏏</span>
+                <span class="brand-text">IPL <span class="brand-accent">LIVE</span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Live Scores</a></li>
+                <li><a href="matches.html" class="nav-link active">Matches</a></li>
+                <li><a href="points-table.html" class="nav-link">Points Table</a></li>
+                <li><a href="grounds.html" class="nav-link">Grounds</a></li>
+                <li><a href="tickets.html" class="nav-link">Tickets</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle">
+                <span class="theme-icon">🌙</span>
+            </button>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">MATCH CENTER</h1>
+            <p class="page-subtitle">Complete schedule and results</p>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="filters-section">
+        <div class="container">
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="teamFilter">Filter by Team:</label>
+                    <select id="teamFilter" class="filter-select">
+                        <option value="all">All Teams</option>
+                        <option value="csk">Chennai Super Kings</option>
+                        <option value="mi">Mumbai Indians</option>
+                        <option value="rcb">Royal Challengers Bangalore</option>
+                        <option value="kkr">Kolkata Knight Riders</option>
+                        <option value="dc">Delhi Capitals</option>
+                        <option value="srh">Sunrisers Hyderabad</option>
+                        <option value="pbks">Punjab Kings</option>
+                        <option value="rr">Rajasthan Royals</option>
+                        <option value="gt">Gujarat Titans</option>
+                        <option value="lsg">Lucknow Super Giants</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="dateFilter">Filter by Date:</label>
+                    <input type="date" id="dateFilter" class="filter-input">
+                </div>
+                <button class="filter-reset" id="resetFilters">Reset Filters</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tabs -->
+    <section class="tabs-section">
+        <div class="container">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="upcoming">
+                    Upcoming <span class="tab-count" id="upcomingCount">0</span>
+                </button>
+                <button class="tab-btn" data-tab="completed">
+                    Completed <span class="tab-count" id="completedCount">0</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upcoming Matches -->
+    <section class="tab-content active" id="upcomingTab">
+        <div class="container">
+            <div id="upcomingMatchesContainer" class="detailed-matches-list">
+                <!-- Upcoming matches will be populated here -->
+            </div>
+            <div id="noUpcomingMatches" class="no-matches" style="display: none;">
+                <div class="no-matches-icon">📅</div>
+                <h3>No Upcoming Matches</h3>
+                <p>All scheduled matches have been completed.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Completed Matches -->
+    <section class="tab-content" id="completedTab">
+        <div class="container">
+            <div id="completedMatchesContainer" class="detailed-matches-list">
+                <!-- Completed matches will be populated here -->
+            </div>
+            <div id="noCompletedMatches" class="no-matches" style="display: none;">
+                <div class="no-matches-icon">🏆</div>
+                <h3>No Completed Matches</h3>
+                <p>Matches will appear here once completed.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="brand-icon">🏏</span>
+                    <span class="brand-text">IPL <span class="brand-accent">LIVE</span></span>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">Live Scores</a>
+                    <a href="matches.html">Matches</a>
+                    <a href="points-table.html">Points Table</a>
+                    <a href="grounds.html">Grounds</a>
+                    <a href="tickets.html">Tickets</a>
+                </div>
+                <div class="footer-info">
+                    <p>&copy; 2025 IPL Live. Educational Project.</p>
+                    <p>Data provided by Cricket API</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <div class="spinner-ball"></div>
+            <div class="spinner-text">Loading...</div>
+        </div>
+    </div>
+
+    <!-- Error Toast -->
+    <div id="errorToast" class="toast">
+        <span class="toast-icon">⚠️</span>
+        <span class="toast-message"></span>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/matches.js"></script>
+</body>
+</html>
